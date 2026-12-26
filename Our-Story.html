@@ -162,14 +162,28 @@ photos.forEach((p,i)=>{p.say=STORY.moments[i]||''});
 async function first(list){for(const u of list){const i=new Image;i.src=u;try{await i.decode();return i}catch{}}}
 async function load(p){const i=await first([...(p.tries||[]),p.s]);if(i){p.u=i.src;p.r=clamp(i.naturalWidth/i.naturalHeight,.56,1.8)}}
 
-/* A drawn gathering, used until photos/gathering.jpg exists */
+/* A drawn class photo, used until photos/gathering.jpg exists */
 function gathering(){
-  const P=[[46,392,'#e4a23c','#2b1c17',0],[104,372,'#4d8f93','#3a2418',1],[160,384,'#c86f8a','#1f1715',0],[214,366,'#6f86c4','#4a2c1b',0],[262,392,'#7ea66a','#241a17',1],
-    [76,452,'#ffdc6b','#2a1a14',1],[232,456,'#e4503f','#1d1512',0]];
-  const skin=['#c98d62','#a86d48','#dba67c','#b97b52','#8f5a3b','#c98d62','#a86d48'];
-  const man=([x,y,c,h,long],i)=>`<g>${long?`<path d="M${x-29} ${y+38}V${y-6}a29 30 0 0 1 58 0v44z" fill="${h}"/>`:''}<path d="M${x-42} 640V${y+62}q4-34 42-34t42 34V640z" fill="${c}"/><circle cx="${x}" cy="${y}" r="25" fill="${skin[i]}"/><path d="M${x-26} ${y-2}q-2-28 26-28t26 28q-14-3-24-14-8 12-28 14z" fill="${h}"/><circle cx="${x-9}" cy="${y+3}" r="2.6" fill="#1c1412"/><circle cx="${x+9}" cy="${y+3}" r="2.6" fill="#1c1412"/><path d="M${x-7} ${y+10}q7 7 14 0" fill="none" stroke="#1c1412" stroke-width="2.4" stroke-linecap="round"/></g>`;
-  let l='';for(let i=0;i<9;i++){const x=i*36+4,y=150+34*Math.sin(i/8*3.14);l+=`<circle cx="${x}" cy="${y+9}" r="16" fill="#ffdc6b" opacity=".2"/><circle cx="${x}" cy="${y+9}" r="5.5" fill="#ffe9a8"/>`}
-  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="846" height="1806" viewBox="0 0 282 602"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#1c2a52"/><stop offset=".55" stop-color="#7c4a68"/><stop offset="1" stop-color="#e88f66"/></linearGradient></defs><rect width="282" height="602" fill="url(#a)"/><path d="M0 150Q141 215 282 150" fill="none" stroke="#141b36" stroke-width="2"/>${l}${P.map(man).join('')}</svg>`);
+  const SK=['#c98d62','#a86d48','#dba67c','#b97b52','#8f5a3b'],HR=['#1d1512','#2b1c17','#241a17','#33211a'];
+  // x, y, girl?  back row first, so the front row overlaps it
+  const P=[[34,302,0],[88,294,1],[142,300,0],[196,294,0],[249,303,1],[60,354,1],[115,350,0],[170,350,1],[225,356,0],[86,420,1],[198,418,0]];
+  const kid=([x,y,girl],i)=>{const h=HR[i%4],s=SK[(i*2+1)%5],X=d=>x+d,Y=d=>y+d;return `<g>
+    ${girl?[-1,1].map(d=>`<path d="M${X(d*22)} ${Y(-2)}q${d*15} 6 ${d*10} 24q${d*-3} 12 ${d*-7} 13q${d*-8}-6-${d>0?6:-6}-18z" fill="${h}"/><path d="M${X(d*25)} ${Y(3)}l${d*11}-7v13zM${X(d*25)} ${Y(3)}l${d*-8}-6v12z" fill="#d8323f"/>`).join(''):''}
+    <path d="M${X(-42)} ${Y(116)}q-2-40 6-62q6-17 26-21h20q20 4 26 21q8 22 6 62z" fill="#f8faff" stroke="#c3cfe2" stroke-width="1.5"/>
+    <path d="M${X(-41)} ${Y(114)}h13v90h-11zM${X(41)} ${Y(114)}h-13v90h11z" fill="${s}"/>
+    <path d="M${X(-28)} ${Y(142)}h56l${girl?'9 90h-74':'3 90h-62'}z" fill="${girl?'url(#k)':'#7387a8'}"/>
+    <path d="M${X(-27)} ${Y(40)}l12-7 15 27 15-27 12 7q4 50 2 106h-58q-2-56 2-106z" fill="url(#k)" stroke="#7c1f2b" stroke-width="1.4"/>
+    <path d="M${X(-8)} ${Y(20)}h16v14l-8 9-8-9z" fill="${s}"/>
+    <path d="M${X(-9)} ${Y(28)}l9 13-9 9-8-15zM${X(9)} ${Y(28)}l-9 13 9 9 8-15z" fill="#fff" stroke="#c3cfe2" stroke-width="1"/>
+    <path d="M${X(-13)} ${Y(38)}L${x} ${Y(82)} ${X(13)} ${Y(38)}" fill="none" stroke="#1d2b57" stroke-width="3.4"/>
+    <rect x="${X(-9)}" y="${Y(81)}" width="18" height="22" rx="2.5" fill="#ffc928" stroke="#a87908" stroke-width="1"/><rect x="${X(-5)}" y="${Y(86)}" width="10" height="7" fill="#fff8dc"/><path d="M${X(-5)} ${Y(97)}h10" stroke="#a87908" stroke-width="1.6"/>
+    <circle cx="${x}" cy="${y}" r="25" fill="${s}"/>
+    <path d="${girl?`M${X(-26)} ${Y(4)}q-4-32 26-32t26 32q-6-16-26-23-20 7-26 23z`:`M${X(-26)} ${Y(-1)}q-3-29 26-29t26 29q-5-9-9-14-18 5-34-1-6 6-9 15z`}" fill="${h}"/>
+    <circle cx="${X(-9)}" cy="${Y(3)}" r="2.7" fill="#1c1412"/><circle cx="${X(9)}" cy="${Y(3)}" r="2.7" fill="#1c1412"/><path d="M${X(-7)} ${Y(10)}q7 7 14 0" fill="none" stroke="#1c1412" stroke-width="2.4" stroke-linecap="round"/></g>`};
+  const cloud=(x,y,k,o)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity="${o}"><circle cx="0" cy="0" r="17"/><circle cx="23" cy="-11" r="23"/><circle cx="50" cy="-3" r="18"/><rect x="-17" y="-2" width="85" height="19" rx="9.500"/></g>`;
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="846" height="1806" viewBox="0 0 282 602"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#1f66ad"/><stop offset=".3" stop-color="#4d9bdb"/><stop offset=".75" stop-color="#b5e0f7"/><stop offset="1" stop-color="#e2f4fb"/></linearGradient>
+    <pattern id="k" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#b93a48"/><path d="M0 3.500h15M3.500 0v15" stroke="#7a1c2c" stroke-width="4" opacity=".62"/><path d="M0 10.500h15M10.500 0v15" stroke="#fbe9e6" stroke-width="1.300" opacity=".9"/></pattern></defs>
+    <rect width="282" height="602" fill="url(#a)"/>${cloud(34,140,.95,.95)}${cloud(186,108,.7,.8)}${cloud(168,206,1.05,.95)}${cloud(-6,232,.7,.75)}${P.map(kid).join('')}</svg>`);
 }
 
 /* ---------- Timing (seconds). Everything is worked out from t. ---------- */
